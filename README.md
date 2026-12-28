@@ -27,7 +27,7 @@ It looks for models folders on the drive Viuda Negra is on, then on the other dr
 
 ## Run it
 
-Windows: press the green **Code** button on GitHub, choose **Download ZIP** and extract it. Then double-click `launch.bat`. It needs the [.NET SDK](https://dotnet.microsoft.com/download), version 8 or newer.
+Windows: download the newest zip from the [Releases page](https://github.com/onknight/Viuda-Negra/releases) and extract it. Then double-click `launch.bat`. It needs the [.NET SDK](https://dotnet.microsoft.com/download), version 8 or newer.
 
 Linux: `dotnet run -c Release`
 
@@ -50,3 +50,15 @@ These can be edited without changing code:
 - `video-settings.json`: the video settings it suggests for each size of card
 - `base-models.json`: works out which model an add-on is for when its page doesn't say
 - `card-families.json`: card names and their families
+
+## Licence
+
+Copyright (C) 2026 Onknight Studios.
+
+Viuda Negra is free software under the GNU General Public License, version 3 or (at your option) any later version. You can use it, share it and change it. If you give out a changed version, it has to stay open under the same licence. It comes with no warranty. The full text is in [LICENSE](LICENSE).
+
+The models you catch have their own licences, which are shown on their Hugging Face pages.
+
+## Helping out
+
+Bug reports, test results and ideas are very welcome. Please open an issue. We aren't taking code from other people for now.
