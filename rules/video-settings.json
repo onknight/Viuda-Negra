@@ -1,0 +1,15 @@
+{
+  "tiers": [
+    { "minVramGb": 0,  "width": 672,  "height": 384, "frames": 33, "next": 49 },
+    { "minVramGb": 11, "width": 832,  "height": 480, "frames": 33, "next": 49 },
+    { "minVramGb": 20, "width": 832,  "height": 480, "frames": 49, "next": 81 },
+    { "minVramGb": 30, "width": 1280, "height": 704, "frames": 81, "next": 121 }
+  ],
+  "tiledBelowGb": 30,
+  "models": [
+    { "match": "wan[-_ ]?2[._]2.*5b", "fps": 24, "testSteps": 20, "steps": 30, "note": "This model was made for 720p, so smaller clips come out softer. Test small, then enlarge the good ones with a video upscaler." },
+    { "match": "wan[-_ ]?2[._][12]", "fps": 16, "testSteps": 20, "steps": 30 },
+    { "match": "ltx", "fps": 24 }
+  ],
+  "fastVersions": "turbo|lightning|lightx2v|distill|[1248][-_ ]?steps?(?![a-z])"
+}

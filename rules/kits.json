@@ -1,0 +1,7 @@
+[
+  { "match": "minimax[-_ ]?h3[-_ ]?image", "pages": ["Comfy-Org/MiniMax-H3-Image"], "sound": false },
+  { "match": "minimax[-_ ]?h3|singularity", "pages": ["Comfy-Org/MiniMax-H3"], "sound": true },
+  { "match": "ltx[-_ ]?(video[-_ ]?)?2\\.5", "pages": ["Lightricks/LTX-2.5"], "sound": true, "upscaler": "spatial-upscaler" },
+  { "match": "wan[-_ ]?2[._]2.*5b", "pages": ["Comfy-Org/Wan_2.2_ComfyUI_Repackaged"], "sound": false, "encoder": "umt5", "vae": "wan_?2\\.2_vae" },
+  { "match": "wan[-_ ]?2[._][12]", "pages": ["Comfy-Org/Wan_2.2_ComfyUI_Repackaged"], "sound": false, "encoder": "umt5", "vae": "wan_?2\\.1_vae" }
+]

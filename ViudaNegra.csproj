@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>ViudaNegra</AssemblyName>
+    <RootNamespace>ViudaNegra</RootNamespace>
+    <Version>0.6.1</Version>
+    <Company>Onknight Studios</Company>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Update="rules/**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="wwwroot/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+[
+  { "key": "diffusion", "label": "Diffusion models", "names": ["diffusion_models", "unet"] },
+  { "key": "checkpoint", "label": "Checkpoints", "names": ["checkpoints", "Stable-Diffusion"] },
+  { "key": "encoder", "label": "Text encoders", "names": ["text_encoders", "text_encoder", "clip"] },
+  { "key": "vae", "label": "VAE", "names": ["vae"] },
+  { "key": "lora", "label": "LoRAs", "names": ["loras", "lora"] },
+  { "key": "latent-upscale", "label": "Video upscalers", "names": ["latent_upscale_models"] },
+  { "key": "upscale", "label": "Picture upscalers", "names": ["upscale_models", "ESRGAN"] },
+  { "key": "patch", "label": "Model patches", "names": ["model_patches"] },
+  { "key": "controlnet", "label": "ControlNet", "names": ["controlnet"] },
+  { "key": "llm", "label": "Language models", "names": ["LLM"] }
+]

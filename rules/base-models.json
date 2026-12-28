@@ -1,0 +1,12 @@
+[
+  { "match": "minimax[-_ ]?h3[-_ ]?image", "base": "MiniMaxAI/MiniMax-H3-Image" },
+  { "match": "minimax[-_ ]?h3", "base": "MiniMaxAI/MiniMax-H3" },
+  { "match": "ltx[-_ ]?(video[-_ ]?)?2\\.5", "base": "Lightricks/LTX-2.5" },
+  { "match": "ltx[-_ ]?(video[-_ ]?)?2\\.3", "base": "Lightricks/LTX-2.3" },
+  { "match": "ltx[-_ ]?2(?![.0-9])", "base": "Lightricks/LTX-2" },
+  { "match": "wan[-_ ]?2[._]2", "base": "Wan-AI/Wan2.2-T2V-A14B" },
+  { "match": "hunyuan[-_ ]?video[-_ ]?1\\.5", "base": "tencent/HunyuanVideo-1.5" },
+  { "match": "hunyuan[-_ ]?video", "base": "tencent/HunyuanVideo" },
+  { "match": "qwen[-_ ]?image[-_ ]?2\\.1", "base": "Qwen/Qwen-Image-2.1" },
+  { "match": "flux[-_. ]?1[-_ ]?dev", "base": "black-forest-labs/FLUX.1-dev" }
+]

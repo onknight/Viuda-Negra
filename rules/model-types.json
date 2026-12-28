@@ -1,0 +1,7 @@
+[
+  { "key": "video-sound", "label": "Video with sound", "tasks": [], "tags": ["text-to-audio-video", "image-to-audio-video", "audio-video-generation"], "pins": ["Comfy-Org/MiniMax-H3"], "headroomGb": 3 },
+  { "key": "video", "label": "Video", "tasks": ["text-to-video", "image-to-video", "image-text-to-video"], "tags": [], "pins": ["Comfy-Org/MiniMax-H3"], "headroomGb": 3 },
+  { "key": "image", "label": "Image", "tasks": ["text-to-image", "image-to-image"], "tags": [], "pins": [], "headroomGb": 2 },
+  { "key": "sound", "label": "Sound and voice", "tasks": ["text-to-speech", "text-to-audio"], "tags": [], "pins": [], "headroomGb": 1 },
+  { "key": "language", "label": "Language (LLM)", "tasks": ["text-generation", "image-text-to-text"], "tags": [], "pins": [], "headroomGb": 1.5 }
+]

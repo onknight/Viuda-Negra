@@ -1,0 +1,14 @@
+[
+  { "pattern": "Radeon RX 90[0-9]{2}", "family": "RDNA4" },
+  { "pattern": "Radeon RX 7[0-9]{3}", "family": "RDNA3" },
+  { "pattern": "Radeon RX 6[0-9]{3}", "family": "RDNA2" },
+  { "pattern": "Radeon RX 5[0-9]{3}", "family": "RDNA1" },
+  { "pattern": "GeForce RTX 50[0-9]{2}", "family": "RTX 50 series (Blackwell)" },
+  { "pattern": "GeForce RTX 40[0-9]{2}", "family": "RTX 40 series (Ada Lovelace)" },
+  { "pattern": "GeForce RTX 30[0-9]{2}", "family": "RTX 30 series (Ampere)" },
+  { "pattern": "GeForce RTX 20[0-9]{2}", "family": "RTX 20 series (Turing)" },
+  { "pattern": "GeForce GTX 16[0-9]{2}", "family": "GTX 16 series (Turing)" },
+  { "pattern": "GeForce GTX 10[0-9]{2}", "family": "GTX 10 series (Pascal)" },
+  { "pattern": "Arc B[0-9]{3}", "family": "Battlemage" },
+  { "pattern": "Arc A[0-9]{3}", "family": "Alchemist" }
+]

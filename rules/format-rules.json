@@ -1,0 +1,19 @@
+[
+  { "format": "MLX", "pattern": "(?<![a-z])mlx(?![a-z])", "checks": [
+    { "level": "red", "note": "Made for Apple computers only." } ] },
+  { "format": "NVFP4", "pattern": "nvfp4", "checks": [
+    { "maker": "Nvidia", "family": "RTX 50", "level": "ok" },
+    { "maker": "Nvidia", "level": "yellow", "note": "Made for RTX 50 cards. It loads on older ones but can be slower than fp8." },
+    { "level": "red", "note": "Made for Nvidia cards only." } ] },
+  { "format": "INT8", "pattern": "(?<![a-z])int8(?![0-9])", "checks": [
+    { "maker": "AMD", "family": "RDNA(1|2)", "level": "yellow", "note": "On this card, int8 needs the ComfyUI-INT8-Fast-ROCM add-on." },
+    { "maker": "Intel", "level": "ok", "note": "Not confirmed on Intel cards yet." } ] },
+  { "format": "INT4", "pattern": "(?<![a-z])int4(?![0-9])", "checks": [] },
+  { "format": "W4A8", "pattern": "w4a8", "checks": [] },
+  { "format": "W6A8", "pattern": "w6a8", "checks": [] },
+  { "format": "FP8", "pattern": "fp8", "checks": [] },
+  { "format": "FP4", "pattern": "fp4", "checks": [] },
+  { "format": "BF16", "pattern": "bf16", "checks": [] },
+  { "format": "FP16", "pattern": "fp16", "checks": [] },
+  { "format": "FP32", "pattern": "fp32", "checks": [] }
+]

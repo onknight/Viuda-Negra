@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viuda Negra</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#0b0a0d;--panel:#17151b;--line:#3a3340;--ink:#f1ecf3;--soft:#b3a9b9;--gold:#dcae52;--red:#ff5a6b;--jade:#2fe39b;--yellow:#f5c945;--violet:#bfa3ea;--blue:#6cb8ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 20px 90px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header img{width:84px;height:84px;border-radius:50%;border:1px solid #6b5426}
+header>div{flex:1 1 300px}
+h1{margin:0;font:600 34px/1.05 Georgia,"Times New Roman",serif;color:var(--gold)}
+header p{margin:4px 0 0;color:var(--soft)}
+#rig{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 20px}
+#parts{flex:1 0 100%;color:var(--soft);overflow-wrap:anywhere}#rig summary{cursor:pointer;padding:14px 0;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;list-style:none}
+#rig summary::-webkit-details-marker{display:none}
+#rig summary b{font-size:21px;color:var(--gold)}#mem b{color:var(--jade)!important}#rig summary .more{margin-left:auto;color:var(--gold)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 24px;margin:0;padding:14px 0;border-top:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-bottom:16px}
+#problems{margin:0 0 16px;color:var(--red)}
+#rig+#place{margin-top:12px}
+.strip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 20px}
+.strip .head{padding:12px 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.strip .head b{color:var(--gold)}.strip .head select{flex:1 1 320px;width:auto;height:46px;margin:0;background:var(--bg)}
+#where{color:var(--soft)}.need{margin:6px 0 0;font-size:16px;color:var(--soft)}#kitMemory{display:grid;gap:4px;margin:12px 0}#kitMemory p{margin:0}#kitTips{border-top:1px solid var(--line);padding:14px 0}#kitTips h3{margin:0 0 4px;font-size:18px;color:var(--gold)}#kitTips dl{border:0;padding:8px 0}#kitTips dd b{color:var(--jade)}@media(max-width:560px){#kitTips dl{grid-template-columns:1fr;gap:2px}#kitTips dd{margin-bottom:8px}}
+.strip section{border-top:1px solid var(--line);padding:14px 0 18px;display:grid;gap:12px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.help{margin:0;color:var(--soft);font-size:16px}
+#catches{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+#catches li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;overflow-wrap:anywhere}
+#catches progress{grid-column:1/-1;width:100%;height:10px;accent-color:var(--jade)}
+#catches small{display:block;color:var(--soft);font-size:16px}
+#catches small.have{color:var(--jade)}#catches small.lv-red{color:var(--red)}
+#catches .duo{display:flex;gap:10px}button.small{min-height:44px;padding:0 16px;font-size:16px}
+.have{color:var(--jade);font-weight:600}
+dialog{width:min(620px,calc(100vw - 32px));background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:14px;padding:24px}
+dialog::backdrop{background:#000a}dialog h2{margin:0 0 14px;font-size:23px;color:var(--gold);overflow-wrap:anywhere}dialog p{margin:12px 0;overflow-wrap:anywhere}
+#askNote{color:var(--blue)}#kitList{display:grid;gap:14px;margin:16px 0}#kitList>div{border-top:1px solid var(--line);padding-top:12px}
+#kitList b{color:var(--ink)}#kitList .facts{margin:4px 0 0}#kit{width:min(760px,calc(100vw - 32px))}#kitTotal{font-size:20px}
+dialog .actions{padding:8px 0 0}
+form{display:grid;grid-template-columns:200px 180px 1fr 200px auto;gap:14px;margin-top:22px;align-items:end}
+label{display:block;color:var(--soft);font-size:16px}
+select,input{display:block;width:100%;height:50px;margin-top:4px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+button{min-height:50px;padding:0 22px;border-radius:10px;border:1px solid var(--gold);background:none;color:var(--gold);font:600 17px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+button.main{background:#b5142a;border-color:#b5142a;color:#fff}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.5;cursor:default}
+:is(button,select,input,summary,a):focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+#message{margin:22px 0 0;font-size:20px}
+#list{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.model{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.model.red .top{opacity:.8}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:8px 24px;padding:16px 20px;align-items:start}
+.top h2{margin:0;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+.green .top h2{color:var(--jade);text-shadow:0 0 16px #2fe39b99}.yellow .top h2{color:var(--yellow);text-shadow:0 0 16px #f5c94599}.red .top h2{color:var(--red);text-shadow:0 0 16px #ff5a6b99}.none .top h2{color:var(--soft)}.addon .top h2{color:var(--blue);text-shadow:0 0 16px #6cb8ff99}.addon .verdict,.lv-addon{color:var(--blue)}
+.top h2 small{display:block;text-shadow:none;color:var(--violet);font-size:16px;font-weight:400}
+.facts,.best{margin:6px 0 0;color:var(--soft);font-size:16px;overflow-wrap:anywhere}
+.best b{font-weight:600}.green .best b{color:var(--jade)}.yellow .best b{color:var(--yellow)}
+.tag{display:inline-block;margin:0 8px 4px 0;padding:1px 11px;border-radius:20px;border:1px solid}
+.tag.comfy{color:var(--jade);background:#10261d;border-color:#1f5a41}.tag.lock{color:#ff8b97;background:#2b1217;border-color:#6b2632}
+.verdict{font-weight:600}
+.verdict svg{display:block;width:100%;height:26px;margin-bottom:2px}
+.green .verdict,.lv-green{color:var(--jade)}.yellow .verdict,.lv-yellow{color:var(--yellow)}.red .verdict,.lv-red{color:var(--red)}.none .verdict{color:var(--soft)}
+.model details{border-top:1px solid var(--line);padding:0 20px}
+.model summary{cursor:pointer;padding:12px 0;color:var(--violet)}
+h3{margin:14px 0 2px;font-size:17px;color:var(--gold);font-weight:600}
+.file{display:grid;grid-template-columns:60px minmax(0,1fr) 90px 104px;gap:4px 16px;padding:9px 0;border-top:1px solid #2a2530;align-items:start}
+.file svg{width:60px;height:22px;margin-top:3px}
+.file span{overflow-wrap:anywhere}.file em{display:block;font-style:normal;font-size:16px}
+.file .size{text-align:right;font-variant-numeric:tabular-nums}
+.extra{color:var(--soft);font-size:16px;margin:10px 0 16px}
+a{color:var(--gold)}
+#more{display:block;margin:22px auto 0}
+#bar{position:fixed;inset:auto 0 0 0;background:#141217;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px}
+#bar button{min-height:44px;border-color:transparent;color:var(--ink);padding:0 16px;font-size:16px}
+#bar button[aria-pressed=true]{border-color:var(--gold)}
+@media(max-width:900px){form{grid-template-columns:1fr 1fr}.top{grid-template-columns:1fr}.verdict svg{width:200px}}
+@media(max-width:520px){form{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:0}.file{grid-template-columns:40px minmax(0,1fr) 80px;gap:4px 10px}.file>:nth-child(4){grid-column:2/-1;justify-self:start}.file svg{width:40px}#rig summary .more{margin-left:0}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="spider.jpg" alt=""><div><h1>VIUDA NEGRA</h1><p>The Hugging Face Model Catcher <span id="version"></span></p></div></header>
+<details id="rig"><summary><b id="name">Scanning your rig…</b><span id="mem"></span><span class="more">Your rig</span><span id="parts"></span></summary>
+<dl id="details"></dl><ul id="problems" hidden></ul>
+<div class="actions"><button id="scan" type="button">Scan again</button><button id="copy" type="button" disabled>Copy report</button><span id="note" role="status"></span></div></details>
+<div id="place" class="strip"><div class="head"><b id="placeName">Model folder</b><select id="found" aria-labelledby="placeName" disabled><option>Looking for your models…</option></select><span id="where"></span><button id="change" class="small" type="button" aria-expanded="false" aria-controls="placeMore">Change</button></div>
+<section id="placeMore" hidden>
+<div class="line"><p class="help">Every models folder on this drive is in the list above. Use this part if yours is somewhere else.</p><button id="look" class="small" type="button">Look again</button></div>
+<div class="line"><label>Or paste a folder<input id="path" autocomplete="off" placeholder="S:\ComfyUI\models"></label><button id="use" class="small" type="button">Use this folder</button></div>
+<div class="line"><label>Hugging Face token, for models that need approval<input id="token" type="password" autocomplete="off" placeholder="hf_…"></label><button id="saveToken" class="small" type="button">Save token</button></div>
+<p class="help">The token is kept in a plain file in your Windows user folder and only sent to Hugging Face. Make one with Read access at <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">huggingface.co/settings/tokens</a>. To remove it, save an empty box.</p>
+<p class="help" id="placeNote" role="status"></p>
+</section></div>
+<ul id="catches"></ul>
+<form id="form">
+<label>Model type<select id="type"></select></label>
+<label>Model size<select id="max"><option value="0">Any size</option><option value="4">Up to 4 GB</option><option value="8">Up to 8 GB</option><option value="12">Up to 12 GB</option><option value="16">Up to 16 GB</option><option value="24">Up to 24 GB</option><option value="32">Up to 32 GB</option><option value="48">Up to 48 GB</option></select></label>
+<label>Name (leave empty to browse)<input id="q" type="search" autocomplete="off" placeholder="LTX, Flux, Qwen…"></label>
+<label>Show first<select id="sort"><option value="trendingScore">Popular now</option><option value="downloads">Most downloaded</option><option value="createdAt">Newest</option></select></label>
+<button class="main">Search</button>
+</form>
+<p id="message" role="status"></p>
+<ul id="list"></ul>
+<button id="more" type="button" hidden>Show more</button>
+</main>
+<dialog id="ask"><h2 id="askName"></h2><p id="askSize"></p><label id="askPick">Goes in<select id="askPlace"></select></label><p id="askPath" class="help"></p><p id="askNote"></p><p id="askProblem" role="alert"></p>
+<div class="actions"><button class="main" id="askYes" type="button">Catch it</button><button id="askNo" type="button">Cancel</button></div></dialog>
+<dialog id="kit"><h2 id="kitName"></h2><p id="kitNote" class="help"></p><div id="kitList"></div><div id="kitMemory"></div><section id="kitTips" hidden><h3>Good settings to start with on your PC</h3><dl></dl><p class="help">These are a careful first try, not a promise. Type them into the program you make videos with.</p></section><p id="kitTotal"></p><p id="kitProblem" class="lv-red" role="alert"></p>
+<div class="actions"><button class="main" id="kitYes" type="button">Catch them all</button><button id="kitNo" type="button">Cancel</button></div></dialog>
+<nav id="bar" aria-label="Show by thread"></nav>
+<script>
+const $=id=>document.getElementById(id);
+const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const keep={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+
+// ---- threads: solid, stretched, snapped ----
+const threads={
+ green:'<path d="M2 13H198" stroke="#2fe39b" stroke-width="5"/><path d="M30 5 38 13 30 21M80 5 88 13 80 21M130 5 138 13 130 21M180 5 188 13 180 21" stroke="#2fe39b" stroke-width="2"/>',
+ yellow:'<path d="M2 6Q100 30 198 6" stroke="#f5c945" stroke-width="2"/>',
+ red:'<path d="M2 8Q50 8 78 20M72 17 84 14M122 20Q150 8 198 8M128 17 116 13" stroke="#ff5a6b" stroke-width="3"/>',
+ addon:'<path d="M2 13H86M114 13H198" stroke="#6cb8ff" stroke-width="4"/><path d="M86 13A8 8 0 1 0 98 6M114 13A8 8 0 1 0 102 20" stroke="#6cb8ff" stroke-width="3"/>',
+ none:'<path d="M2 13H198" stroke="#5d5465" stroke-width="2" stroke-dasharray="3 9"/>'};
+function thread(level){const s=make('span');s.innerHTML=`<svg viewBox="0 0 200 26" preserveAspectRatio="none" fill="none" stroke-linecap="round" aria-hidden="true">${threads[level]||threads.none}</svg>`;return s.firstChild}
+
+// ---- the rig ----
+let report='';
+const gib=b=>b>0?(b/2**30).toFixed(1)+' GB':'Unknown';
+const round=b=>b<=0?'?':b<2**30?gib(b):Math.round(b/2**30)+' GB';
+const known=t=>t&&t!=='unknown'?t:'';
+function row(k,v){$('details').append(make('dt','',k),make('dd','',v))}
+async function scan(){
+  $('scan').disabled=true;$('note').textContent='Scanning…';
+  try{
+    const r=await fetch('/api/hardware',{cache:'no-store'});if(!r.ok)throw 0;
+    const {version,scan:s,report:text}=await r.json(),c=s.mainCard;
+    report=text;rig={vram:c?c.vramBytes:0,ram:s.ramBytes};$('version').textContent='• Version '+version;
+    $('name').textContent=c?c.name:'No graphics card found';
+    $('mem').replaceChildren(make('b','',c?round(c.vramBytes):'No'),' VRAM • ',make('b','',round(s.ramBytes)),' RAM');
+    $('details').replaceChildren();
+    if(c){row('Maker',c.maker);row('Card family',c.family);row('Exact VRAM',gib(c.vramBytes));row('Found by',c.foundBy)}
+    for(const o of s.otherCards)row('Also found',`${o.name} (${gib(o.vramBytes)})`);
+    row('Processor',s.cpu);row('Motherboard',known(s.board)||'Unknown');
+    $('parts').textContent=[known(s.cpu),known(s.board)].filter(Boolean).map(t=>t.replace(/\((R|TM)\)/gi,'').replace(/ \d+-Core Processor/i,'')).join(' • ');row('System',s.system);
+    $('problems').hidden=!s.problems.length;$('problems').replaceChildren(...s.problems.map(p=>make('li','',p)));
+    $('copy').disabled=false;
+    $('note').textContent='Scanned at '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
+    return true;
+  }catch{$('note').textContent=$('message').textContent=gone;if(!report)$('name').textContent='Not connected'}
+  finally{$('scan').disabled=false}
+}
+const gone="Couldn't reach Viuda Negra. Check that its black window is still open.";
+$('scan').onclick=async()=>{if(await scan())search()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report);$('note').textContent='Report copied.'}catch{$('note').textContent='Your browser blocked copying.'}};
+
+// ---- search ----
+const gb=b=>b>=1e9?(b/1e9).toFixed(1)+' GB':Math.max(1,Math.round(b/1e6))+' MB'; // counted the way Hugging Face does
+const count=n=>n>=1e6?(n/1e6).toFixed(1)+' million':n.toLocaleString('en-US');
+const taskNames={'text-to-video':'Text to video','image-to-video':'Picture to video','image-text-to-video':'Picture and text to video','text-to-image':'Text to image','image-to-image':'Image editing','text-to-speech':'Text to speech','text-to-audio':'Text to sound','text-generation':'Text','image-text-to-text':'Text, understands pictures'};
+const kinds=[['model','Main model'],['encoder','Text encoders'],['vae','VAE'],['adapter','Adapters'],['lora','LoRAs'],['addon','Add-ons']];
+let run=0,limit=24,cards=new Map(),show='all',waiting=0;
+
+async function ask(url){
+  let r;try{r=await fetch(url,{cache:'no-store'})}catch{throw Error(gone)}
+  const j=await r.json().catch(()=>null);
+  if(!r.ok||!j)throw Error(j?.error||'Something went wrong. Try again.');
+  return j;
+}
+async function search(more){
+  const me=++run,type=$('type').value,max=$('max').value;
+  if(!more){limit=24;cards.clear();$('list').replaceChildren();show='all'}
+  $('more').hidden=true;$('message').textContent='Searching Hugging Face…';waiting=0;bar();
+  try{
+    const found=await ask('/api/search?'+new URLSearchParams({type,q:$('q').value,sort:$('sort').value,limit}));
+    if(me!==run)return;
+    $('message').textContent=found.length?'':'Nothing found. Try another name, or a different model type.';
+    for(const m of found)if(!cards.has(m.id))addCard(m);
+    const queue=[...cards.values()].filter(c=>!c.answer);waiting=queue.length;
+    $('more').hidden=found.length<limit||limit>=96;bar();
+    const next=async()=>{for(let c;(c=queue.shift())&&me===run;){
+      try{const a=await ask('/api/model?'+new URLSearchParams({id:c.m.id,type,max}));if(me!==run)return;fill(c,a)}
+      catch(e){if(me!==run)return;c.verdict.replaceChildren(thread('none'),e.message)}
+      waiting--;bar()}};
+    await Promise.all([1,2,3,4,5].map(next));
+  }catch(e){if(me===run)$('message').textContent=e.message}
+}
+function addCard(m){
+  const el=make('li','model none'),top=make('div','top'),info=make('div'),verdict=make('div','verdict');
+  const [owner,name]=m.id.includes('/')?m.id.split('/'):['',m.id];
+  const h=make('h2','',name);h.append(make('small','',owner?'by '+owner:''));
+  const facts=[taskNames[m.task],count(m.downloads)+' downloads',].filter(Boolean);
+  const tags=make('p','facts');if(m.comfyFiles)tags.append(make('span','tag comfy','ComfyUI-style files'));if(m.gated)tags.append(make('span','tag lock','Needs approval on Hugging Face'));
+  const best=make('p','best');
+  info.append(h,make('p','facts',facts.join(' • ')),...(tags.children.length?[tags]:[]),best);
+  verdict.append(thread('none'),'Checking…');top.append(info,verdict);el.append(top);$('list').append(el);
+  cards.set(m.id,{m,el,verdict,best});
+}
+function fill(c,a){
+  c.answer=a;if(a.level==='big')return;c.el.className='model '+a.level;
+  c.verdict.replaceChildren(thread(a.level),a.headline);
+  if(a.why&&a.level!=='green')c.verdict.append(make('p','facts',a.why));
+  if(a.bestPath){const f=a.files.find(x=>x.path===a.bestPath);c.best.after(make('p','need',need(f.size,a.headroomGb,rig.vram)))}
+  if(a.also)c.best.after(make('p','best',a.also));
+  if(a.level==='addon'){
+    const base=a.baseModel.split('/').pop();
+    const w=a.runsWith;
+    c.best.append(a.baseHere?`You have ${a.baseHere}, which looks like the model it needs.`:base?`You don't seem to have ${base} yet. `:'Its page doesn\'t say which model it was made for, so it\'s best left alone.');
+    if(w&&!a.baseHere)c.best.append(w.level==='green'?`A version that fits your card: `:`A version that runs here, but spills into RAM: `,make('b','lv-'+w.level,w.file),` (${gb(w.size)})`);
+    if(a.baseGuessed)c.best.append(` We went by the names on its page, so check there first.`);
+    if(base&&!a.baseHere){const p=make('p','best'),f=make('button','small','Find '+base);f.type='button';f.onclick=()=>{$('q').value=w?w.id:base;$('max').value='0';search();scrollTo({top:0,behavior:'smooth'})};p.append(f);c.best.after(p)}
+  }
+  const b=a.files.find(f=>f.path===a.bestPath);
+  if(b){c.best.append(b.level==='green'?'Biggest that fits: ':'Spills the least: ',make('b','',b.path.split('/').pop()),` (${gb(b.size)})`);
+    if(b.have)c.best.append(' ',make('span','have','You have this'));if(canCatch(b)){const p=make('p','best');p.append(catchButton(c.m.id,b,true));c.best.after(p)}
+    if(b.diffusersSet)c.best.append('. This is a Diffusers folder set, not one file you can drop into Mantis or ComfyUI.')}
+  if(!a.files.length)return;
+  const d=make('details');d.append(make('summary','',a.files.length===1?'See the file':`Every file on this page (${a.files.length}), for people who like to choose`));
+  // Files are drawn only when opened, so long lists stay quick.
+  d.addEventListener('toggle',()=>{if(d.open&&d.children.length===1)files(d,a,c.m.id)});
+  c.el.append(d);
+}
+let rig={vram:0,ram:0};
+const G=2**30;
+function need(size,room,vram){
+  const n=size/G+room,has=vram/G;
+  return !has?`Needs about ${n.toFixed(0)} GB of memory while it works.`:n<=has?`Uses about ${n.toFixed(0)} GB of your ${has.toFixed(0)} GB card while it works.`
+    :`Needs about ${n.toFixed(0)} GB while it works. Your card has ${has.toFixed(0)}, so about ${Math.max(1,n-has).toFixed(0)} GB goes to RAM.`;
+}
+function files(d,a,id){
+  for(const [kind,label] of kinds){
+    const some=a.files.filter(f=>f.kind===kind);if(!some.length)continue;
+    d.append(make('h3','',label));
+    for(const f of some){
+      const r=make('div','file'),t=make('span','',f.path.split('/').slice(f.diffusersSet?-2:-1).join('/'));
+      const notes=[f.format,f.parts>1&&`${f.parts} parts`,f.diffusersSet&&'Diffusers folder set'].filter(Boolean).join(', ');
+      const extra=f.kind==='lora'||f.kind==='adapter',lv=extra&&a.level==='red'&&!a.bestPath&&!a.files.some(x=>x.kind==='model')?'red':f.level,ok=extra&&lv!=='red';t.append(make('em',ok?'lv-addon':'lv-'+lv,ok?`Add-on for ${a.baseModel.split('/').pop()||'another model'}. Won't run by itself.`:lv!==f.level?a.why:f.reason));if(notes)t.append(make('em','facts',notes));
+      r.append(thread(ok?'addon':lv),t,make('span','size',gb(f.size)),f.have?make('span','have','You have it'):canCatch(f)?catchButton(id,f):make('span'));d.append(r);
+    }
+  }
+  const p=make('p','extra');
+  if(a.files.some(f=>f.kind==='model')&&a.files.some(f=>(f.kind==='encoder'||f.kind==='vae')&&!f.diffusersSet))p.append('To work, a main model also needs a text encoder and its VAE. ');
+  if(a.unsafeFiles)p.append(`${a.unsafeFiles} older-format file${a.unsafeFiles>1?'s':''} hidden, because that kind can carry harmful code. `);
+  const link=make('a','','Open on Hugging Face');link.href='https://huggingface.co/'+id;link.target='_blank';link.rel='noopener';p.append(link);d.append(p);
+}
+function bar(){
+  const n=l=>[...cards.values()].filter(c=>c.answer?.level===l).length;
+  const items=[['all',`${cards.size-n('big')} models found`],['green',`${n('green')} fit`],['yellow',`${n('yellow')} spill into RAM`],['red',`${n('red')} won't run`]];
+  if(n('addon'))items.push(['addon',`${n('addon')} need another model`]);
+  if(n('none'))items.push(['none',`${n('none')} helper files only`]);
+  $('bar').replaceChildren(...items.map(([k,t])=>{const b=make('button',k==='all'?'':'lv-'+k,t);b.type='button';b.setAttribute('aria-pressed',show===k);if(k!=='all')b.style.color=`var(--${{green:'jade',yellow:'yellow',red:'red',none:'soft',addon:'blue'}[k]})`;b.onclick=()=>{show=k;bar()};return b}));
+  if(waiting>0)$('bar').append(make('span','facts',`Checking ${waiting} more…`));
+  for(const c of cards.values())c.el.hidden=c.answer?.level==='big'||(show!=='all'&&c.answer?.level!==show);
+  if(cards.size&&waiting<=0&&n('big'))$('message').textContent=`${n('big')} hidden for being bigger than ${$('max').value} GB.${$('more').hidden?'':' Press Show more at the bottom to look further.'}`;
+}
+
+// ---- the models folder ----
+async function send(url,body){
+  let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-Viuda':'1'},body:JSON.stringify(body||{})})}catch{throw Error(gone)}
+  const j=await r.json().catch(()=>null);if(!r.ok||!j)throw Error(j?.error||'Something went wrong. Try again.');return j;
+}
+function showFolder(f){
+  $('where').textContent=f.path?gb(f.free)+' free':'';
+  if(!f.path)more(true);
+  const list=f.found.map(x=>new Option(`${x.path} (${x.files} model file${x.files===1?'':'s'})`,x.path));
+  if(f.path&&!f.found.some(x=>x.path===f.path))list.unshift(new Option(f.path,f.path));
+  if(!list.length)list.push(new Option('None found. Choose one below.',''));
+  $('found').replaceChildren(...list);$('found').disabled=!f.path;if(f.path)$('found').value=f.path;
+  $('token').placeholder=f.hasToken?'Saved. Paste a new one to replace it.':'hf_…';
+}
+async function folder(work,done){
+  $('placeNote').textContent='Working…';
+  try{showFolder(await work());$('placeNote').textContent=done||''}catch(e){$('placeNote').textContent=e.message;more(true);return}
+}
+const more=on=>{$('placeMore').hidden=!on;$('change').setAttribute('aria-expanded',on)};
+$('change').onclick=()=>more($('placeMore').hidden);
+$('look').onclick=()=>folder(()=>send('/api/folder/look'),'Looked again.');
+$('found').onchange=()=>folder(()=>send('/api/folder',{path:$('found').value}),'Saved.').then(()=>search());
+$('use').onclick=()=>folder(()=>send('/api/folder',{path:$('path').value}),'Saved.').then(()=>search());
+$('saveToken').onclick=()=>folder(()=>send('/api/token',{token:$('token').value}),$('token').value.trim()?'Token saved.':'Token removed.').then(()=>{$('token').value=''});
+
+// ---- catching ----
+const canCatch=f=>f.parts===1&&!f.diffusersSet&&f.level!=='red';
+function catchButton(id,f,whole){const b=make('button',whole?'main small':'small',whole?'Catch everything it needs':'Catch');b.type='button';b.setAttribute('aria-label',b.textContent+': '+f.path.split('/').pop());b.onclick=()=>f.kind==='model'?kit(id,f.path,b):plan(id,f.path,b);return b}
+// A cover for models whose page has no picture of its own: the spider, with the model's name.
+async function drawCard(id,path){
+  try{
+    const img=new Image();img.src='spider.jpg';await img.decode();
+    const c=document.createElement('canvas'),x=c.getContext('2d'),S=c.width=c.height=512;
+    x.fillStyle='#0d0c10';x.fillRect(0,0,S,S);x.drawImage(img,106,14,300,300);
+    const fade=x.createLinearGradient(0,240,0,330);fade.addColorStop(0,'#0d0c1000');fade.addColorStop(1,'#0d0c10');x.fillStyle=fade;x.fillRect(0,240,S,90);
+    x.strokeStyle='#dcae52';x.lineWidth=6;x.strokeRect(9,9,S-18,S-18);x.textAlign='center';
+    const line=(t,y,size,color,weight)=>{do x.font=`${weight} ${size}px "Segoe UI",sans-serif`;while(x.measureText(t).width>S-56&&--size>15);x.fillStyle=color;x.fillText(t,S/2,y,S-56)};
+    const [owner,name]=id.includes('/')?id.split('/'):['',id];
+    line(name,372,50,'#dcae52',700);line(path.split('/').pop().replace(/\.\w+$/,''),416,26,'#f1ecf3',400);if(owner)line('by '+owner,452,24,'#bfa3ea',400);
+    return c.toDataURL('image/png').split(',')[1];
+  }catch{return null}
+}
+let set=null;
+async function kit(id,path,button){
+  const was=button.textContent;button.disabled=true;button.textContent='Working out what it needs…';
+  try{
+    set=await ask('/api/kit?'+new URLSearchParams({id,path,type:$('type').value}));
+    $('kitName').textContent='What to grab for '+id.split('/').pop();$('kitNote').textContent=set.note;
+    $('kitList').replaceChildren(...set.items.map((item,i)=>{
+      const d=make('div'),l=make('label'),n=make('p','facts');l.append(make('b','',`${i+1}. ${item.role}`));d.append(l,n);item.now=0;
+      if(!item.options.length){n.textContent="We couldn't find this one. Look for it on the model's page.";n.className='facts lv-yellow';return d}
+      const s=make('select');s.append(...item.options.map((o,j)=>new Option(`${o.name} (${gb(o.size)})${o.have?', you have it':j===0?', recommended':''}`,j)));l.append(s);
+      const say=()=>{const o=item.options[item.now];n.replaceChildren(make('span',o.have?'have':'lv-'+o.level,o.have?'You already have this.':o.reason),o.have&&o.copies?.length?` It's in ${o.copies[0]}`:` Goes in ${o.placePath}`);if(o.tidy)n.append('. ',make('span','lv-yellow',o.tidy));else if(o.copies?.length>1)n.append(' ',make('span','lv-yellow',`There are ${o.copies.length} copies. You only need one, and each takes up ${gb(o.size)}. The other${o.copies.length>2?'s are':' is'} in ${o.copies.slice(1).join(' and ')}`));if(o.gated&&!set.hasToken&&!o.have)n.append(' ',make('span','lv-red','Needs approval and a token first.'))};
+      s.onchange=()=>{if(i===0){const o=item.options[s.value];return kit(o.id,o.path,{})} /* another version can need a different set */ item.now=+s.value;say();total()};say();return d}));
+    $('kitTips').hidden=!set.tips?.length;$('kitTips').querySelector('dl').replaceChildren(...(set.tips||[]).flatMap(t=>{const d=make('dd');d.append(make('b','',t.value),' ',t.why);return[make('dt','',t.name),d]}));
+    total();if(!$('kit').open)$('kit').showModal();
+  }catch(e){if($('kit').open)$('kitProblem').textContent=e.message;else{$('message').textContent=e.message;$('message').scrollIntoView({block:'center'})}}
+  button.disabled=false;button.textContent=was;
+}
+const chosen=()=>set.items.filter(i=>i.options.length).map(i=>i.options[i.now]).filter(o=>!o.have);
+function total(){
+  const all=set.items.filter(i=>i.options.length).map(i=>i.options[i.now]),main=all[0],m=$('kitMemory');m.replaceChildren();
+  if(main&&!set.problem&&set.ram&&set.items.length>1){
+    // The parts take turns on the card, and wait in RAM in between.
+    m.append(make('p','lv-'+(main.size/G+set.headroomGb<=set.vram/G?'green':'yellow'),need(main.size,set.headroomGb,set.vram)));
+    const ram=all.reduce((n,o)=>n+o.size,0)/G+8,has=set.ram/G;
+    m.append(make('p',ram<=has*.85?'lv-green':ram<=has?'lv-yellow':'lv-red',`The parts take turns on the card and wait in RAM. With Windows, that's about ${ram.toFixed(0)} GB of your ${has.toFixed(0)} GB. `
+      +(ram<=has*.85?'Plenty of room.':ram<=has?'Tight, so close other programs first.':'More than you have, so expect it to be very slow or lock up.')));
+  }
+  const c=chosen(),sum=c.reduce((n,o)=>n+o.size,0);
+  $('kitTotal').textContent=set.problem?'':c.length?`${c.length} file${c.length>1?'s':''} to catch, ${gb(sum)} in all. The drive has ${gb(set.free)} free.`:all.some(o=>o.tidy)?'You have all the files. One just needs putting in its place.':all.some(o=>o.bare)?'You have all the files. The picture and details still need adding.':'You already have everything here.';
+  const bare=all.filter(o=>o.bare);
+  const full=c.length&&set.free<sum+5e9;$('kitProblem').textContent=set.problem||(full?'Not enough room on the drive for all of these.':'');
+  $('kitYes').hidden=!!set.problem||!!full||!(c.length||bare.length);$('kitNo').textContent=$('kitYes').hidden?'Close':'Cancel';$('kitYes').textContent=!c.length?(bare.some(o=>o.tidy)?'Put it in place':'Add picture and details'):c.length>1?`Catch all ${c.length}`:'Catch it';
+}
+$('kitNo').onclick=()=>$('kit').close();
+$('kitYes').onclick=async()=>{
+  $('kitYes').disabled=true;
+  try{const c=chosen(),bare=set.items.filter(i=>i.options.length).map(i=>i.options[i.now]).filter(o=>o.bare),as=async o=>({id:o.id,path:o.path,place:o.place,card:o===set.items[0].options[set.items[0].now]||/noise/i.test(o.name)?await drawCard(o.id,o.path):null});
+    if(c.length)await send('/api/kit',await Promise.all(c.map(as)));
+    let moved=[];if(bare.length)moved=(await send('/api/details',await Promise.all(bare.map(as)))).done;
+    if(c.length){$('kit').close();scrollTo({top:0,behavior:'smooth'})}
+    else{bare.forEach(o=>{o.bare=false;o.tidy=''});total();$('kitProblem').textContent='';$('kitTotal').textContent='Done. '+moved.map(m=>m+' ').join('')+'The picture and details are saved beside your model. To see them, press the refresh button on the model list in your other program.'}}
+  catch(e){$('kitProblem').textContent=e.message}
+  $('kitYes').disabled=false;watch();
+};
+let wanted=null;
+async function plan(id,path,button){
+  button.disabled=true;
+  try{
+    const p=await ask('/api/plan?'+new URLSearchParams({id,path}));
+    wanted={id,path,places:p.places};
+    $('askName').textContent=p.name;$('askSize').textContent=gb(p.size)+(p.models?` • ${gb(p.free)} free on the drive`:'');
+    $('askPlace').replaceChildren(...p.places.map(x=>new Option(x.label,x.key)));$('askPlace').value=p.best;
+    const stop=p.problem||(p.have&&'You already have this file.');
+    $('askNote').textContent=stop?'':p.note;$('askProblem').textContent=stop||'';$('askYes').hidden=!!stop;$('askPick').hidden=$('askPath').hidden=!!stop;
+    where();$('ask').showModal();
+  }catch(e){$('message').textContent=e.message;$('message').scrollIntoView({block:'center'})}
+  button.disabled=false;
+}
+const where=()=>{$('askPath').textContent=wanted.places.find(p=>p.key===$('askPlace').value)?.path||''};
+$('askPlace').onchange=where;$('askNo').onclick=()=>$('ask').close();
+$('askYes').onclick=async()=>{
+  $('askYes').disabled=true;
+  try{await send('/api/catch',{id:wanted.id,path:wanted.path,place:$('askPlace').value,card:await drawCard(wanted.id,wanted.path)});$('ask').close();watch();scrollTo({top:0,behavior:'smooth'})}
+  catch(e){$('askProblem').textContent=e.message}
+  $('askYes').disabled=false;
+};
+let watching=0;const rows=new Map();
+const left=c=>{const s=(c.size-c.done)/c.speed;return s<90?'about a minute left':s<5400?`about ${Math.round(s/60)} minutes left`:`about ${(s/3600).toFixed(1)} hours left`};
+async function watch(){
+  clearTimeout(watching);let list;
+  try{list=await ask('/api/catches')}catch{watching=setTimeout(watch,3000);return}
+  let busy=false;
+  for(const c of [...list].reverse()){
+    let r=rows.get(c.key);
+    if(!r){const li=make('li'),t=make('div'),n=make('small'),b=make('button','small','Stop'),w=make('button','small','Pause'),h=make('div','duo'),p=make('progress');b.type=w.type='button';p.max=1;p.setAttribute('aria-label',c.name);
+      t.append(make('b','',c.name),n);b.onclick=()=>send('/api/catches/stop',{key:c.key}).then(watch);w.onclick=()=>send('/api/catches/'+(r.go?'resume':'pause'),{key:c.key}).then(watch);h.append(w,b);li.append(t,h,p);$('catches').prepend(li);rows.set(c.key,r={li,n,b,w,p})}
+    const on=c.state==='waiting'||c.state==='catching'||c.state==='checking';busy=busy||on;
+    r.go=c.state==='paused'||c.state==='failed';r.w.textContent=r.go?'Carry on':'Pause';r.w.hidden=!(c.state==='waiting'||c.state==='catching'||r.go);
+    r.b.hidden=!(c.state==='waiting'||c.state==='catching'||c.state==='paused');r.p.hidden=!on&&c.state!=='paused';r.p.value=c.done/c.size;
+    r.n.className=c.state==='done'?'have':c.state==='failed'?'lv-red':'';
+    r.n.textContent=c.state==='waiting'?'Waiting its turn':c.state==='checking'?'Checking the file arrived whole…':c.state==='done'?`Caught. It's in ${c.folder}`:c.state==='paused'?`${c.note} ${gb(c.done)} of ${gb(c.size)}`:c.note||`${gb(c.done)} of ${gb(c.size)}${c.speed?` • ${(c.speed/1e6).toFixed(0)} MB a second • ${left(c)}`:''}`;
+  }
+  if(busy)watching=setTimeout(watch,1000);else if(list.some(c=>c.state==='done'))ask('/api/folder').then(showFolder).catch(()=>{});
+}
+$('form').onsubmit=e=>{e.preventDefault();search()};
+$('type').onchange=()=>{keep.set('type',$('type').value);search()};
+$('max').onchange=()=>{keep.set('max',$('max').value);search()};
+$('sort').onchange=()=>search();
+$('more').onclick=()=>{limit+=24;search(true)};
+new EventSource('/api/alive'); // while this is open, the app knows the page is too
+(async()=>{
+  if(!await scan())return;
+  try{for(const t of [...await ask('/api/types'),{key:'',label:'Everything'}])$('type').append(new Option(t.label,t.key))}
+  catch(e){$('message').textContent=e.message;return}
+  const last=keep.get('type');if(last!=null&&[...$('type').options].some(o=>o.value===last))$('type').value=last;
+  const size=keep.get('max');if([...$('max').options].some(o=>o.value===size))$('max').value=size;
+  watch();const began=Date.now();
+  // The first look through a drive can take a while, so searching doesn't wait for it.
+  ask('/api/folder').then(f=>{showFolder(f);if(f.path&&Date.now()-began>2000)search();
+    if(f.path&&!f.found.length)return send('/api/folder/look').then(showFolder)}) // fills the drop-down quietly
+  .catch(e=>{$('where').textContent=e.message});
+  search();
+})();
+</script>
+</body>
+</html>
